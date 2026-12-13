@@ -46,10 +46,16 @@ st.markdown(
 st.divider()
 
 # 4. 사이드바 (API 키 입력)
+env_api_key = os.getenv("OPENAI_API_KEY", "")
+
 with st.sidebar:
     st.header("⚙️ 설정")
-    api_key = st.text_input("OpenAI API Key", type="password", placeholder="sk-...")
-    st.caption("입력한 API 키는 저장되지 않으며, 현재 브라우저 세션에서만 사용됩니다.")
+    if env_api_key:
+        api_key = env_api_key
+        st.success("✅ API 키가 자동으로 연결되었습니다.")
+    else:
+        api_key = st.text_input("OpenAI API Key", type="password", placeholder="sk-...")
+        st.caption("입력한 API 키는 저장되지 않으며, 현재 브라우저 세션에서만 사용됩니다.")
     st.divider()
     st.markdown("**💡 입력 팁**")
     st.markdown(
