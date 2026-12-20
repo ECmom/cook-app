@@ -167,6 +167,7 @@ with st.form("recipe_input_form"):
     st.subheader(t["form_title"])
     ingredients = st.text_input(
         t["ingredients_label"],
+        value=st.session_state.voice_ingredients,
         placeholder=t["ingredients_placeholder"],
     )
 
@@ -282,6 +283,7 @@ if submitted:
                 )
 
                 recipe = completion.choices[0].message.parsed
+                st.session_state.last_recipe = recipe
 
                 # 결과 화면 출력 (왼쪽: 요리 정보 / 오른쪽: 완성 예상 사진)
                 st.divider()
@@ -322,3 +324,27 @@ if submitted:
 
             except Exception as e:
                 st.error(f"{rt['error_prefix']}: {e}")
+            except Exception as e:
+                st.error(f"{rt['error_prefix']}: {e}")
+
+# ↓ 맨 왼쪽 끝에 맞춰서 여기부터 붙여넣기
+if "last_recipe" in st.session_state and api_key:
+    r = st.session_state.last_recipe
+    st.divider()
+    if st.button("🔊 레시피 음성으로 듣기"):
+        with st.spinner("목소리를 생성하는 중..."):
+            try:
+                client = OpenAI(api_key=api_key)
+                steps_text = " ".join(
+                    [f"{i}. {step}" for i, step in enumerate(r.steps, start=1)]
+                )
+                read_text = f"{r.dish_name}. {r.one_line_intro}. {steps_text}"
+
+                speech = client.audio.speech.create(
+                    model="tts-1",
+                    voice="nova",
+                    input=read_text,
+                )
+                st.audio(speech.content, format="audio/mp3")
+            except Exception as e:
+                st.error(f"음성 생성 오류: {e}")    
