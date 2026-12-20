@@ -162,6 +162,9 @@ st.title(f"🍳 {t['page_title']}")
 st.markdown(t["subtitle"])
 st.divider()
 
+if "voice_ingredients" not in st.session_state:
+    st.session_state.voice_ingredients = ""
+
 # 5. 사용자 입력 폼
 with st.form("recipe_input_form"):
     st.subheader(t["form_title"])
