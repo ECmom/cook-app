@@ -223,6 +223,7 @@ if audio_value is not None:
                     transcript = client.audio.transcriptions.create(
                         model="whisper-1",
                         file=("voice.wav", audio_bytes),
+                        language="ko",
                     )
                     st.session_state.last_audio_bytes = audio_bytes
                     st.session_state.ingredients_input = transcript.text
