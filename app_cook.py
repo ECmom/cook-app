@@ -301,6 +301,10 @@ if st.session_state.last_recipe is not None:
      prompt = f"appetizing home-cooked {english_dish_name}, natural food photography, warm lighting, served on ceramic plate"
      seed = random.randint(1, 99999)
      return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&model=flux&seed={seed}&nologo=true"
+   
+    st.image(get_food_image_url(r.english_dish_name), use_container_width=True)
+    st.caption("사진이 'Busy'로 뜨면 몇 초 뒤 다시 눌러보세요.")
+
     col1, col2 = st.columns(2)
     col1.metric(rt["time"], r.cook_time)
     col2.metric(rt["difficulty"], r.difficulty)
