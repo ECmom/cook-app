@@ -209,28 +209,28 @@ st.title(t["title"])
 st.markdown(t["subtitle"])
 st.divider()
 
-audio_value = st.audio_input(t["voice_label"])
-if audio_value is not None:
-    audio_bytes = audio_value.getvalue()
-    # 같은 녹음을 다시 처리하지 않도록 체크
+with st.expander(t["voice_label"], expanded=False):
+    audio_value = st.audio_input(t["voice_label"], label_visibility="collapsed")
+    if audio_value is not None:
+        audio_bytes = audio_value.getvalue()
+        # 같은 녹음을 다시 처리하지 않도록 체크
     if audio_bytes != st.session_state.last_audio_bytes:
-        if not api_key:
-            st.warning(t["need_key"])
-        else:
-            with st.spinner(t["voice_spinner"]):
-                try:
-                    client = OpenAI(api_key=api_key)
-                    transcript = client.audio.transcriptions.create(
-                        model="whisper-1",
-                        file=("voice.wav", audio_bytes),
-                        language="ko",
-                    )
-                    st.session_state.last_audio_bytes = audio_bytes
-                    st.session_state.ingredients_input = transcript.text
-                    st.success(t["voice_success"].format(text=transcript.text))
-                except Exception as e:
-                    st.error(f"{t['voice_error']}: {e}")
-
+            if not api_key:
+                st.warning(t["need_key"])
+            else:
+                with st.spinner(t["voice_spinner"]):
+                    try:
+                        client = OpenAI(api_key=api_key)
+                        transcript = client.audio.transcriptions.create(
+                            model="whisper-1",
+                            file=("voice.wav", audio_bytes),
+                            language="ko",
+                        )
+                        st.session_state.last_audio_bytes = audio_bytes
+                        st.session_state.ingredients_input = transcript.text
+                        st.success(t["voice_success"].format(text=transcript.text))
+                    except Exception as e:
+                        st.error(f"{t['voice_error']}: {e}")
 # -----------------------------------------------------------------------------
 # 6. 사용자 입력 폼 (글자 입력 & 음성 결과 자동 표시)
 # -----------------------------------------------------------------------------
@@ -330,6 +330,7 @@ if st.session_state.last_recipe is not None:
                         model="tts-1",
                         voice="nova",
                         input=read_text,
+                        language="ko",
                     )
                     st.audio(speech.content, format="audio/mp3")
                 except Exception as e:
