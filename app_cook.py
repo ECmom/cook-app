@@ -1,4 +1,5 @@
 import os
+import random
 from urllib.parse import quote
 from typing import List
 from pydantic import BaseModel, Field
@@ -178,8 +179,8 @@ class Recipe(BaseModel):
 
 def get_food_image_url(english_dish_name: str) -> str:
     prompt = f"appetizing home-cooked {english_dish_name}, natural food photography, warm lighting, served on ceramic plate"
-    return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&nologo=true"
-
+    seed = random.randint(1, 99999)
+    return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&model=flux&seed={seed}&nologo=true"
 
 # -----------------------------------------------------------------------------
 # 4. 사이드바 (언어 선택 & API Key)
@@ -297,8 +298,10 @@ if st.session_state.last_recipe is not None:
     st.header(r.dish_name)
     st.write(r.one_line_intro)
 
-    st.image(get_food_image_url(r.english_dish_name), use_container_width=True)
-
+    def get_food_image_url(english_dish_name: str) -> str:
+     prompt = f"appetizing home-cooked {english_dish_name}, natural food photography, warm lighting, served on ceramic plate"
+     seed = random.randint(1, 99999)
+     return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&model=flux&seed={seed}&nologo=true"
     col1, col2 = st.columns(2)
     col1.metric(rt["time"], r.cook_time)
     col2.metric(rt["difficulty"], r.difficulty)
