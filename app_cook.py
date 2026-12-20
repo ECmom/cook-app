@@ -24,7 +24,7 @@ class RecipeOutput(BaseModel):
 def get_food_image_url(english_prompt: str) -> str:
     full_prompt = (
         f"delicious Korean home cooked food, {english_prompt}, "
-        "appetizing, warm lighting, food photography, high quality"
+        "rich vibrant colors, appetizing, warm lighting, realistic DSLR food photography, high quality"
     )
     encoded_prompt = urllib.parse.quote(full_prompt)
     return f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=600&height=600&nologo=true"
