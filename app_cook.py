@@ -296,28 +296,29 @@ if st.session_state.last_recipe is not None:
     st.divider()
     st.header(r.dish_name)
     st.write(r.one_line_intro)
+    st.caption(f"⏱ {rt['time']}: {r.cook_time}  |  {rt['difficulty']}: {r.difficulty}")
 
     def get_food_image_url(english_dish_name: str) -> str:
-     prompt = f"appetizing home-cooked {english_dish_name}, natural food photography, warm lighting, served on ceramic plate"
-     seed = random.randint(1, 99999)
-     return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&model=flux&seed={seed}&nologo=true"
-   
-    st.image(get_food_image_url(r.english_dish_name), use_container_width=True)
-    st.caption("사진이 'Busy'로 뜨면 몇 초 뒤 다시 눌러보세요.")
+        prompt = f"appetizing home-cooked {english_dish_name}, natural food photography, warm lighting, served on ceramic plate"
+        seed = random.randint(1, 99999)
+        return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&model=flux&seed={seed}&nologo=true"
 
-    col1, col2 = st.columns(2)
-    col1.metric(rt["time"], r.cook_time)
-    col2.metric(rt["difficulty"], r.difficulty)
+    col_step, col_ing = st.columns([2, 1])
 
-    st.subheader(rt["ingredients"])
-    for item in r.ingredients_list:
-        st.markdown(f"- {item}")
+    with col_step:
+        st.subheader(rt["steps"])
+        for idx, step in enumerate(r.steps, start=1):
+            st.markdown(f"**{idx}.** {step}")
 
-    st.subheader(rt["steps"])
-    for idx, step in enumerate(r.steps, start=1):
-        st.markdown(f"**{idx}.** {step}")
+    with col_ing:
+        st.subheader(rt["ingredients"])
+        for item in r.ingredients_list:
+            st.markdown(f"- {item}")
 
     st.success(f"**{rt['tip']}:** {r.chef_tip}")
+
+    st.image(get_food_image_url(r.english_dish_name), use_container_width=True)
+    st.caption("사진이 'Busy'로 뜨면 몇 초 뒤 다시 눌러보세요.")
 
     if api_key:
         if st.button(rt["tts_btn"], use_container_width=True):
