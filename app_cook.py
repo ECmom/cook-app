@@ -178,10 +178,9 @@ class Recipe(BaseModel):
 
 
 def get_food_image_url(english_dish_name: str) -> str:
-    prompt = f"appetizing home-cooked {english_dish_name}, natural food photography, warm lighting, served on ceramic plate"
+    prompt = f"delicious {english_dish_name} food photography"
     seed = random.randint(1, 99999)
-    return f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=800&height=500&model=flux&seed={seed}&nologo=true"
-
+    return f"https://image.pollinations.ai/prompt/{quote(prompt)}?seed={seed}&nologo=true"
 # -----------------------------------------------------------------------------
 # 4. 사이드바 (언어 선택 & API Key)
 # -----------------------------------------------------------------------------
