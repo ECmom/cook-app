@@ -243,7 +243,11 @@ with st.form("recipe_input_form"):
     )
     mood = st.selectbox(t["mood_label"], t["mood_options"])
     servings = st.slider(t["servings_label"], min_value=1, max_value=4, value=2)
-    submitted = st.form_submit_button(t["submit_btn"], use_container_width=True)
+    submitted = st.form_submit_button(
+        t["submit_btn"],
+        type="primary",
+        use_container_width=True,
+    )
 
 # -----------------------------------------------------------------------------
 # 7. AI 레시피 생성
