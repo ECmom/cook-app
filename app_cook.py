@@ -165,6 +165,25 @@ st.divider()
 if "voice_ingredients" not in st.session_state:
     st.session_state.voice_ingredients = ""
 
+# 음성으로 입력한 재료를 기억할 공간
+if "voice_ingredients" not in st.session_state:
+    st.session_state.voice_ingredients = ""
+
+# 4-1. 말로 재료 입력하기 (STT)
+audio_value = st.audio_input("🎤 말로 재료 입력하기 (선택)")
+if audio_value and api_key:
+    with st.spinner("음성을 글자로 바꾸는 중..."):
+        try:
+            client = OpenAI(api_key=api_key)
+            transcript = client.audio.transcriptions.create(
+                model="whisper-1",
+                file=("voice.wav", audio_value.getvalue()),
+            )
+            st.session_state.voice_ingredients = transcript.text
+            st.success(f"인식된 재료: {transcript.text}")
+        except Exception as e:
+            st.error(f"음성 인식 오류: {e}")
+
 # 5. 사용자 입력 폼
 with st.form("recipe_input_form"):
     st.subheader(t["form_title"])
