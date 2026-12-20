@@ -189,7 +189,12 @@ with st.form("recipe_input_form"):
     st.subheader(t["form_title"])
     ingredients = st.text_input(
         t["ingredients_label"],
-        value=st.session_state.voice_ingredients,
+        key="ingredients_input",
+        placeholder=t["ingredients_placeholder"],
+    )
+    ingredients = st.text_input(
+        t["ingredients_label"],          # ← 195번 줄 (그대로 두기)
+        key="ingredients_input",         # ← value=st.session_state.voice_ingredients 대신 이렇게 되어 있으면 OK
         placeholder=t["ingredients_placeholder"],
     )
 
