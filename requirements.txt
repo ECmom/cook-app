@@ -1,5 +1,5 @@
 openai>=1.66,<3
 python-dotenv>=1.0,<2
 google-genai>=1.0,<3
-streamlit
+
 pydantic
